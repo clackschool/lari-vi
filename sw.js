@@ -1,5 +1,5 @@
 // Lari Vi: abre sem internet e mostra os avisos
-const CASA = 'larivi-1', MEUS = ['./', 'index.html', 'nuvem.js', 'config.js', 'manifest.json', 'icone-192.png'];
+const CASA = 'larivi-2', MEUS = ['./', 'index.html', 'nuvem.js', 'config.js', 'manifest.json', 'icone-192.png'];
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CASA).then((c) => c.addAll(MEUS))); });
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((l) => Promise.all(l.filter((k) => k !== CASA).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {
